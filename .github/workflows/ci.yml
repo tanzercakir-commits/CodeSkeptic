@@ -6,7 +6,7 @@ on:
     # protocol only (no REST API), so feature work pushed as phase*
     # gets CI on push and reads the verdict from refs/status/* (see
     # the last step) without needing a PR to exist first.
-    branches: [main, "phase*", "agent/cs3-*"]
+    branches: [main, "phase*", "agent/cs3-*", "agent/first-release"]
   pull_request:
 
 # Job-status mirroring (refs/status/*) needs push rights.

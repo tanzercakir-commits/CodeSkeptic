@@ -8,7 +8,7 @@ name: Windows
 
 on:
   push:
-    branches: [main, "phase*", "agent/cs3-*"]
+    branches: [main, "phase*", "agent/cs3-*", "agent/first-release"]
   pull_request:
 
 # Job-status mirroring (refs/status/*) needs push rights.
