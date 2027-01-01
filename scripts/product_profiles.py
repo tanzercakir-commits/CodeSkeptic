@@ -3718,6 +3718,7 @@ def reference_flow(value):
 
         signatures = {
             'noop': '', 'assign': 'target source', 'write': 'target length origins',
+            'copy': 'destination source length',
             'branch': 'condition then otherwise', 'call': 'callee arguments result',
             'snprintf': 'destination source capacity format returned',
             'observe': 'argument length category context sink',
@@ -3883,6 +3884,28 @@ def reference_flow(value):
                                 + sliced(obj['regions'], end, obj['size']))
                             obj['version'] = generation(obj['id'])
                             kill_facts(current, obj['id'])
+                    elif op == 'copy':
+                        # Resolve both views before any mutation so a missing
+                        # unused operand cannot be hidden by a later rebind.
+                        choices_of(current, node['destination'])
+                        choices_of(current, node['source'])
+                        dst, dst_start, dst_end = extent(current, node['destination'], node['length'])
+                        src, src_start, src_end = extent(current, node['source'], node['length'])
+                        if dst_start < dst_end:
+                            if (src['object'] == dst['object']
+                                    and not (src_end <= dst_start or dst_end <= src_start)):
+                                raise _ReferenceFlowIncomplete('COPY_OVERLAP_UNPROVEN')
+                            source_obj = current['objects'][src['object']]
+                            copied = [{'start': row['start'] - src_start + dst_start,
+                                       'end': row['end'] - src_start + dst_start,
+                                       'origins': copy.deepcopy(row['origins'])}
+                                      for row in sliced(source_obj['regions'], src_start, src_end)]
+                            dest_obj = current['objects'][dst['object']]
+                            dest_obj['regions'] = normalized(
+                                sliced(dest_obj['regions'], 0, dst_start) + copied
+                                + sliced(dest_obj['regions'], dst_end, dest_obj['size']))
+                            dest_obj['version'] = generation(dst['object'])
+                            kill_facts(current, dst['object'])
                     elif op == 'branch':
                         if node['condition'] is None:
                             charge(name, 'states', 2)  # before either copy or path execution

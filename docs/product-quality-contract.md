@@ -1044,6 +1044,12 @@ Aynı terminator'a ulaşan suffix'ler ve ayrı string aralıkları geçerlidir;
 kontrol byte büyüklüğünde storage ayırmadan bounded interval karşılaştırmasıdır.
 
 Byte write tam belirtilen region'u değiştirir; dokunulmayan interval korunur.
+Byte copy kaynak view'daki mevcut origin aralıklarını hedef view'a taşır;
+çağıranın uydurduğu origin listesi kullanmaz. Sıfır uzunluk yazmaz ve içerik
+üretmez. Aynı object üzerinde örtüşen kaynak/hedef aralıkları memcpy overlap
+tanımsızlığı nedeniyle incomplete kalır; bitişik aralıklar geçerlidir. Copy
+string fact'i kendiliğinden üretmez; hedef object'in önceki string ve
+validation fact'lerini düşürür. Eksik operand hemen incomplete'dir.
 Adjacent eşit origin kümeleri canonical olarak birleşir. Unknown branch iki
 yolu da çalıştırır; join tüm byte-origin ve pointer-view alternatiflerini
 korur. İki branch'in farklı mutation'ları aynı generation'ı alamaz: object

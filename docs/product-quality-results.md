@@ -3008,3 +3008,31 @@ aklayamaz. Aynı regresyon GREEN SHA
 `b41c82456752f1f53473be2a0a5e7fb0e3e568909d72750d22bce008bcee3502`.
 İlk NOT_APPROVED/581-test kanıtı korunur; yeni temiz head ayrıca bağımsız
 denetlenecek, bu metin sonraki review'u peşinen PASS saymaz.
+
+## U003 — bounded byte-region copy, kota ve freeze değişmedi
+
+`bc8c13e631170fae7ce42201801ceda2a7054e8f` üzerindeki bağımsız kota hâlâ
+**2/1020**, `scripts/product_profiles.json` **DRAFT_NOT_FROZEN**, selection
+`PARTIAL_REVIEWED_SOURCE_SELECTION_NOT_FROZEN`. Bu adım POP, PASS makbuzu
+veya freeze değildir. Native API sözleşmesindeki zorunlu davranış
+"byte-region copy and concatenation" kapalı akış sözlüğünde yoktu; `write`
+çağıranın verdiği origin listesini yazar, kaynak view origin'lerini taşımaz.
+
+Beş yeni regresyon exact `bc8c13e` uygulamasında kapalı sözlük reddiyle RED:
+capture SHA `891ed01b86f82fcfc8f2428bc973c93ff62f3297160e663baa94c75ae27e1e0d`.
+Eklenen `copy` her iki view'ı mutation öncesi çözer, kaynak aralık origin'lerini
+hedefe taşır, sıfır uzunlukta yazmaz, aynı object örtüşmesini
+`COPY_OVERLAP_UNPROVEN` ile incomplete bırakır ve hedef string/validation
+fact'lerini düşürür. Offset'li iki copy birleşimi concatenation örneğidir;
+ayrı concat opcode'u, sanitizer, SQLite/C++ veya native model freeze iddiası
+yoktur. Aynı 35 akış testi GREEN SHA
+`77aa81cf6afc855d752d29f07bf5cda98e84560695c18651cfdce63465c750da`.
+
+Bu runner'da `/home/tanzer/.local/state/codeskeptic/cwe-restart-evidence/`
+ve `/home/tanzer/.cache/codeskeptic-offline-substrate-v1/snapshots/` yoktur;
+`selection-check`/`readiness`/`reference-flow-check` bu yüzden fail-closed
+exit 2 verir. Bu, 2/1020 kaydını yeniden doğrulamaz ve kotayı artırmaz.
+`cwe_quality.py check` 160 kayıtlı girdiye karşı 220 gerekli korumalı girdi
+ile RED kalır; 60 eksik yol declaration/effect/reference-flow dosyalarıdır.
+Prospective inventory successor bağımsız sınıflandırma olmadan uygulanmadı.
+Yeni temiz head bağımsız exact-head inceleme ister; U003 FRONT, U004 başlamadı.

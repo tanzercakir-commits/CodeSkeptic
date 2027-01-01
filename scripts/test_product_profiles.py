@@ -2251,6 +2251,130 @@ class ReferenceFlowTests(unittest.TestCase):
             self.node('assign', target='unused', source='conditional')]
         self.assertEqual(self.run_flow(value)['status'], 'INCOMPLETE_NOT_SAFE')
 
+    def copy_fixture(self):
+        value = self.fixture()
+        origin = lambda state, label: {'state': state, 'label': label}
+        value['objects'] = [
+            {'id': 'dst', 'size': 8, 'version': 7, 'regions': [
+                {'start': 0, 'end': 8, 'origins': [origin('UNKNOWN', 'uninitialized')]}]},
+            {'id': 'src', 'size': 8, 'version': 2, 'regions': [
+                {'start': 0, 'end': 4, 'origins': [origin('UNTRUSTED', 'left')]},
+                {'start': 4, 'end': 8, 'origins': [origin('CONSTANT', 'right')]}]},
+            {'id': 'tail', 'size': 4, 'version': 1, 'regions': [
+                {'start': 0, 'end': 4, 'origins': [origin('EXPLICITLY_TRUSTED', 'tail')]}]}]
+        value['bindings'] = {
+            'out': {'object': 'dst', 'offset': 0},
+            'input': {'object': 'src', 'offset': 0},
+            'tail': {'object': 'tail', 'offset': 0}}
+        value['strings'] = []
+        value['functions'][0]['parameters'] = ['out', 'input', 'tail']
+        return value
+
+    def test_byte_copy_transfers_source_origins_and_keeps_untouched_tail(self):
+        value = self.copy_fixture()
+        value['functions'][0]['operations'] = [
+            self.node('copy', destination='out', source='input', length=4),
+            self.observe('out', length=4)]
+        result = self.run_flow(value)
+        self.assertEqual(result['status'], 'MODELED_REFERENCE_FLOW')
+        self.assertEqual(result['observations'][0]['origins'],
+                         [{'state': 'UNTRUSTED', 'label': 'left'}])
+        self.assertEqual(result['objects'][0]['regions'], [
+            {'start': 0, 'end': 4, 'origins': [{'state': 'UNTRUSTED', 'label': 'left'}]},
+            {'start': 4, 'end': 8, 'origins': [{'state': 'UNKNOWN', 'label': 'uninitialized'}]}])
+        self.assertEqual(result['strings'], [])
+        self.assertFalse(any(result['qualification'].values()))
+        self.assertEqual(result['additional_quota_examples'], 0)
+
+    def test_offset_copies_concatenate_without_inventing_a_string_fact(self):
+        value = self.copy_fixture()
+        value['bindings']['out_tail'] = {'object': 'dst', 'offset': 4}
+        value['functions'][0]['parameters'].append('out_tail')
+        value['functions'][0]['operations'] = [
+            self.node('copy', destination='out', source='input', length=4),
+            self.node('copy', destination='out_tail', source='tail', length=4),
+            self.observe('out', length=8)]
+        result = self.run_flow(value)
+        self.assertEqual(result['status'], 'MODELED_REFERENCE_FLOW')
+        self.assertEqual(result['observations'][0]['origins'], [
+            {'state': 'UNTRUSTED', 'label': 'left'},
+            {'state': 'EXPLICITLY_TRUSTED', 'label': 'tail'}])
+        self.assertEqual(result['strings'], [])
+
+    def test_zero_length_copy_does_not_mutate_or_invent_content(self):
+        value = self.copy_fixture()
+        value['objects'][0]['regions'] = [
+            {'start': 0, 'end': 8, 'origins': [{'state': 'CONSTANT', 'label': 'kept'}]}]
+        before = copy.deepcopy(value['objects'][0])
+        value['functions'][0]['operations'] = [
+            self.node('validate', argument='out', length=4, category='format-string',
+                      context='posix', sink='consumer', success=True),
+            self.node('copy', destination='out', source='input', length=0),
+            self.observe('out', length=4)]
+        result = self.run_flow(value)
+        self.assertEqual(result['status'], 'MODELED_REFERENCE_FLOW')
+        self.assertEqual(result['objects'][0]['regions'], before['regions'])
+        self.assertEqual(result['objects'][0]['version'], before['version'])
+        self.assertTrue(result['observations'][0]['matching_assumed_validation'])
+        self.assertEqual(result['observations'][0]['origins'],
+                         [{'state': 'CONSTANT', 'label': 'kept'}])
+
+    def test_same_object_overlap_copy_is_incomplete_adjacent_copy_is_modeled(self):
+        value = self.copy_fixture()
+        value['bindings']['src_mid'] = {'object': 'src', 'offset': 2}
+        value['bindings']['src_adj'] = {'object': 'src', 'offset': 4}
+        value['functions'][0]['parameters'].extend(['src_mid', 'src_adj'])
+        value['functions'][0]['operations'] = [
+            self.node('copy', destination='input', source='src_mid', length=4)]
+        overlap = self.run_flow(value)
+        self.assertEqual(overlap['status'], 'INCOMPLETE_NOT_SAFE')
+        self.assertIn('COPY_OVERLAP_UNPROVEN', overlap['reasons'])
+        value['functions'][0]['operations'] = [
+            self.node('copy', destination='input', source='src_adj', length=4),
+            self.observe('input', length=4)]
+        adjacent = self.run_flow(value)
+        self.assertEqual(adjacent['status'], 'MODELED_REFERENCE_FLOW')
+        self.assertEqual(adjacent['observations'][0]['origins'],
+                         [{'state': 'CONSTANT', 'label': 'right'}])
+
+    def test_copy_kills_destination_facts_and_missing_operands_stay_incomplete(self):
+        value = self.copy_fixture()
+        value['strings'] = [{'object': 'dst', 'offset': 0, 'version': 7, 'length': 3}]
+        value['functions'][0]['operations'] = [
+            self.node('validate', argument='out', length=4, category='format-string',
+                      context='posix', sink='consumer', success=True),
+            self.node('copy', destination='out', source='input', length=4),
+            self.observe('out', length=4)]
+        result = self.run_flow(value)
+        self.assertEqual(result['status'], 'MODELED_REFERENCE_FLOW')
+        self.assertEqual(result['strings'], [])
+        self.assertFalse(result['observations'][0]['matching_assumed_validation'])
+        for kind in ('missing-source', 'missing-destination', 'short-source', 'short-destination'):
+            broken = self.copy_fixture()
+            if kind == 'missing-source':
+                broken['functions'][0]['operations'] = [
+                    self.node('copy', destination='out', source='missing', length=4)]
+                reason = 'AMBIGUOUS_OR_MISSING_VIEW'
+            elif kind == 'missing-destination':
+                broken['functions'][0]['operations'] = [
+                    self.node('copy', destination='missing', source='input', length=4)]
+                reason = 'AMBIGUOUS_OR_MISSING_VIEW'
+            elif kind == 'short-source':
+                broken['bindings']['input']['offset'] = 6
+                broken['functions'][0]['operations'] = [
+                    self.node('copy', destination='out', source='input', length=4)]
+                reason = 'BYTE_EXTENT_UNPROVEN'
+            else:
+                broken['bindings']['out']['offset'] = 6
+                broken['functions'][0]['operations'] = [
+                    self.node('copy', destination='out', source='input', length=4)]
+                reason = 'BYTE_EXTENT_UNPROVEN'
+            failed = self.run_flow(broken)
+            with self.subTest(kind=kind):
+                self.assertEqual(failed['status'], 'INCOMPLETE_NOT_SAFE')
+                self.assertIn(reason, failed['reasons'])
+                self.assertEqual(failed['bindings'], {})
+
     def test_malformed_or_out_of_body_graph_is_rejected(self):
         for change in ('duplicate', 'location', 'bool-size', 'foreign-field', 'stale-string'):
             value = self.fixture()
