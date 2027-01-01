@@ -1,0 +1,285 @@
+mmaryTest.ConsumedSummaryAcrossTUReportsUseAfterFree .......................   Passed    0.02 sec
+          Start 1390: ExceptionalTransferSummaryTest.TransferredSummaryAcrossTUCannotInventRelease
+1390/1526 Test #1390: ExceptionalTransferSummaryTest.TransferredSummaryAcrossTUCannotInventRelease ....................   Passed    0.02 sec
+          Start 1391: ReturnFlowTest.InitNullThenSet_NeverNull_Silent
+1391/1526 Test #1391: ReturnFlowTest.InitNullThenSet_NeverNull_Silent .................................................   Passed    0.02 sec
+          Start 1392: ReturnFlowTest.MaybeNullVarFlow_Warning
+1392/1526 Test #1392: ReturnFlowTest.MaybeNullVarFlow_Warning .........................................................   Passed    0.02 sec
+          Start 1393: ReturnFlowTest.GuardedFallthrough_NeverNull_Silent
+1393/1526 Test #1393: ReturnFlowTest.GuardedFallthrough_NeverNull_Silent ..............................................   Passed    0.02 sec
+          Start 1394: ReturnFlowTest.DefiniteNullVar_Warning
+1394/1526 Test #1394: ReturnFlowTest.DefiniteNullVar_Warning ..........................................................   Passed    0.02 sec
+          Start 1395: ReturnFlowTest.ParamPassthrough_StaysUnknown_Silent
+1395/1526 Test #1395: ReturnFlowTest.ParamPassthrough_StaysUnknown_Silent .............................................   Passed    0.02 sec
+          Start 1396: ReturnFlowTest.ChainThroughVariable_Warning
+1396/1526 Test #1396: ReturnFlowTest.ChainThroughVariable_Warning .....................................................   Passed    0.02 sec
+          Start 1397: ReturnFlowTest.JulietBadSourceShape_ParamReassignedNull_Warning
+1397/1526 Test #1397: ReturnFlowTest.JulietBadSourceShape_ParamReassignedNull_Warning .................................   Passed    0.02 sec
+          Start 1398: ReturnFlowTest.CrossTU_VarFlowMaybeNull_Warning
+1398/1526 Test #1398: ReturnFlowTest.CrossTU_VarFlowMaybeNull_Warning .................................................   Passed    0.02 sec
+          Start 1399: SummaryPersistTest.ParserBoundariesRejectArityAndIndicesTransactionally
+1399/1526 Test #1399: SummaryPersistTest.ParserBoundariesRejectArityAndIndicesTransactionally .........................   Passed    0.07 sec
+          Start 1400: SummaryPersistTest.ParserBoundariesPreserveEveryHistoricalVersionAndCrlf
+1400/1526 Test #1400: SummaryPersistTest.ParserBoundariesPreserveEveryHistoricalVersionAndCrlf ........................   Passed    0.05 sec
+          Start 1401: SummaryPersistTest.ParserBoundariesRejectNulAndBareCrAnywhere
+1401/1526 Test #1401: SummaryPersistTest.ParserBoundariesRejectNulAndBareCrAnywhere ...................................   Passed    0.02 sec
+          Start 1402: SummaryPersistTest.ParserLimitsAcceptBoundaryRejectNextWithoutPublication
+1402/1526 Test #1402: SummaryPersistTest.ParserLimitsAcceptBoundaryRejectNextWithoutPublication .......................   Passed    0.31 sec
+          Start 1403: SummaryPersistTest.ParserHarvestRoundTripsCAndCppParameterShapes
+1403/1526 Test #1403: SummaryPersistTest.ParserHarvestRoundTripsCAndCppParameterShapes ................................   Passed    0.03 sec
+          Start 1404: SummaryPersistTest.ParserBoundedUnionRejectsAcrossRowsAndLoads
+1404/1526 Test #1404: SummaryPersistTest.ParserBoundedUnionRejectsAcrossRowsAndLoads ..................................   Passed    0.02 sec
+          Start 1405: SummaryPersistTest.FileFormat_RoundTripDeterministic
+1405/1526 Test #1405: SummaryPersistTest.FileFormat_RoundTripDeterministic ............................................   Passed    0.01 sec
+          Start 1406: SummaryPersistTest.OldV1File_AcceptedZeronessUnknown
+1406/1526 Test #1406: SummaryPersistTest.OldV1File_AcceptedZeronessUnknown ............................................   Passed    0.01 sec
+          Start 1407: SummaryPersistTest.ConflictingLoad_MergesConservative
+1407/1526 Test #1407: SummaryPersistTest.ConflictingLoad_MergesConservative ...........................................   Passed    0.01 sec
+          Start 1408: SummaryPersistTest.CorruptFile_RejectedWhole
+1408/1526 Test #1408: SummaryPersistTest.CorruptFile_RejectedWhole ....................................................   Passed    0.01 sec
+          Start 1409: SummaryPersistTest.MissingFile_ReturnsFalse
+1409/1526 Test #1409: SummaryPersistTest.MissingFile_ReturnsFalse .....................................................   Passed    0.01 sec
+          Start 1410: SummaryPersistTest.EndToEnd_SummaryOutThenIn_CrossTUFinding
+1410/1526 Test #1410: SummaryPersistTest.EndToEnd_SummaryOutThenIn_CrossTUFinding .....................................   Passed    0.03 sec
+          Start 1411: SummaryPersistTest.StaleSummary_WarnsButStillWorks
+1411/1526 Test #1411: SummaryPersistTest.StaleSummary_WarnsButStillWorks ..............................................   Passed    0.03 sec
+          Start 1412: SummaryPersistTest.V4File_ZeroFromParamParses
+1412/1526 Test #1412: SummaryPersistTest.V4File_ZeroFromParamParses ...................................................   Passed    0.01 sec
+          Start 1413: SummaryPersistTest.V4File_ZeroFromParamOnNonUnknown_Rejected
+1413/1526 Test #1413: SummaryPersistTest.V4File_ZeroFromParamOnNonUnknown_Rejected ....................................   Passed    0.01 sec
+          Start 1414: SummaryPersistTest.V3File_NullCondStillParses
+1414/1526 Test #1414: SummaryPersistTest.V3File_NullCondStillParses ...................................................   Passed    0.01 sec
+          Start 1415: SummaryPersistTest.V5File_NullFromParamParses
+1415/1526 Test #1415: SummaryPersistTest.V5File_NullFromParamParses ...................................................   Passed    0.01 sec
+          Start 1416: SummaryPersistTest.V5File_NullFromParamOnNonUnknown_Rejected
+1416/1526 Test #1416: SummaryPersistTest.V5File_NullFromParamOnNonUnknown_Rejected ....................................   Passed    0.01 sec
+          Start 1417: SummaryPersistTest.V6File_AlwaysZeroParsesAndUpgradesToV11
+1417/1526 Test #1417: SummaryPersistTest.V6File_AlwaysZeroParsesAndUpgradesToV11 ......................................   Passed    0.01 sec
+          Start 1418: SummaryPersistTest.V5File_AlwaysZeroEncodingRejected
+1418/1526 Test #1418: SummaryPersistTest.V5File_AlwaysZeroEncodingRejected ............................................   Passed    0.01 sec
+          Start 1419: SummaryPersistTest.V4File_ZeroFromParamStillParses
+1419/1526 Test #1419: SummaryPersistTest.V4File_ZeroFromParamStillParses ..............................................   Passed    0.01 sec
+          Start 1420: InterprocZeroTest.BadSourceLiteral_UnguardedDiv_Warning
+1420/1526 Test #1420: InterprocZeroTest.BadSourceLiteral_UnguardedDiv_Warning .........................................   Passed    0.02 sec
+          Start 1421: InterprocZeroTest.JulietShape_VarFlowSource_Warning
+1421/1526 Test #1421: InterprocZeroTest.JulietShape_VarFlowSource_Warning .............................................   Passed    0.02 sec
+          Start 1422: InterprocZeroTest.GuardedUse_Silent
+1422/1526 Test #1422: InterprocZeroTest.GuardedUse_Silent .............................................................   Passed    0.02 sec
+          Start 1423: InterprocZeroTest.FlowKilledZero_NeverZero_Silent
+1423/1526 Test #1423: InterprocZeroTest.FlowKilledZero_NeverZero_Silent ...............................................   Passed    0.02 sec
+          Start 1424: InterprocZeroTest.DirectCallDivisor_DocumentedSilent
+1424/1526 Test #1424: InterprocZeroTest.DirectCallDivisor_DocumentedSilent ............................................   Passed    0.02 sec
+          Start 1425: InterprocZeroTest.TraceNote_MentionsCalleeMayReturnZero
+1425/1526 Test #1425: InterprocZeroTest.TraceNote_MentionsCalleeMayReturnZero .........................................   Passed    0.02 sec
+          Start 1426: InterprocZeroTest.CrossTU_ZeronessTravels
+1426/1526 Test #1426: InterprocZeroTest.CrossTU_ZeronessTravels .......................................................   Passed    0.02 sec
+          Start 1427: ConditionedNullTest.SwitchDefault_MaskedArg_Clean
+1427/1526 Test #1427: ConditionedNullTest.SwitchDefault_MaskedArg_Clean ...............................................   Passed    0.02 sec
+          Start 1428: ConditionedNullTest.SwitchDefault_InlineArg_Clean
+1428/1526 Test #1428: ConditionedNullTest.SwitchDefault_InlineArg_Clean ...............................................   Passed    0.02 sec
+          Start 1429: ConditionedNullTest.SwitchDefault_UnprovableArg_WarningStays
+1429/1526 Test #1429: ConditionedNullTest.SwitchDefault_UnprovableArg_WarningStays ....................................   Passed    0.02 sec
+          Start 1430: ConditionedNullTest.SwitchDefault_OutOfRangeArg_WarningStays
+1430/1526 Test #1430: ConditionedNullTest.SwitchDefault_OutOfRangeArg_WarningStays ....................................   Passed    0.02 sec
+          Start 1431: ConditionedNullTest.NonContiguousCases_WarningStays
+1431/1526 Test #1431: ConditionedNullTest.NonContiguousCases_WarningStays .............................................   Passed    0.02 sec
+          Start 1432: ConditionedNullTest.CaseFallsThroughToDefault_WarningStays
+1432/1526 Test #1432: ConditionedNullTest.CaseFallsThroughToDefault_WarningStays ......................................   Passed    0.02 sec
+          Start 1433: ConditionedNullTest.IfGuard_ProvableArg_Clean
+1433/1526 Test #1433: ConditionedNullTest.IfGuard_ProvableArg_Clean ...................................................   Passed    0.02 sec
+          Start 1434: ConditionedNullTest.MutatedParam_WarningStays
+1434/1526 Test #1434: ConditionedNullTest.MutatedParam_WarningStays ...................................................   Passed    0.02 sec
+          Start 1435: ConditionedNullTest.ArgReassignedLocal_WarningStays
+1435/1526 Test #1435: ConditionedNullTest.ArgReassignedLocal_WarningStays .............................................   Passed    0.02 sec
+          Start 1436: ConditionedNullTest.CrossTU_ConditionTravels
+1436/1526 Test #1436: ConditionedNullTest.CrossTU_ConditionTravels ....................................................   Passed    0.02 sec
+          Start 1437: ConditionedNullTest.V3FileRoundtrip
+1437/1526 Test #1437: ConditionedNullTest.V3FileRoundtrip .............................................................   Passed    0.01 sec
+          Start 1438: ReturnAliasSummaryTest.HarvestsExactRelationsAndRejectsMixedSources
+1438/1526 Test #1438: ReturnAliasSummaryTest.HarvestsExactRelationsAndRejectsMixedSources .............................   Passed    0.03 sec
+          Start 1439: ReturnAliasSummaryTest.V7FileUpgradesToV11Exactly
+1439/1526 Test #1439: ReturnAliasSummaryTest.V7FileUpgradesToV11Exactly ...............................................   Passed    0.01 sec
+          Start 1440: ReturnAliasSummaryTest.V6FileWithV7ColumnIsRejected
+1440/1526 Test #1440: ReturnAliasSummaryTest.V6FileWithV7ColumnIsRejected .............................................   Passed    0.01 sec
+          Start 1441: ParamContractSummaryTest.CrossTUNonNullPreconditionViolationReports
+1441/1526 Test #1441: ParamContractSummaryTest.CrossTUNonNullPreconditionViolationReports .............................   Passed    0.02 sec
+          Start 1442: ParamContractSummaryTest.HarvestsPreAndPostconditionsExactly
+1442/1526 Test #1442: ParamContractSummaryTest.HarvestsPreAndPostconditionsExactly ....................................   Passed    0.02 sec
+          Start 1443: ParamContractSummaryTest.V9FileRoundTripsAndValidatesVectors
+1443/1526 Test #1443: ParamContractSummaryTest.V9FileRoundTripsAndValidatesVectors ....................................   Passed    0.02 sec
+          Start 1444: ParamContractSummaryTest.V8FileUpgradesToV11Conservatively
+1444/1526 Test #1444: ParamContractSummaryTest.V8FileUpgradesToV11Conservatively ......................................   Passed    0.01 sec
+          Start 1445: ParamContractSummaryTest.V8HeaderRejectsV9Columns
+1445/1526 Test #1445: ParamContractSummaryTest.V8HeaderRejectsV9Columns ...............................................   Passed    0.01 sec
+          Start 1446: ParamContractSummaryTest.CrossTUDefiniteNonNullOutPostconditionCleans
+1446/1526 Test #1446: ParamContractSummaryTest.CrossTUDefiniteNonNullOutPostconditionCleans ...........................   Passed    0.02 sec
+          Start 1447: ParamContractSummaryTest.CrossTUReferenceOutPostconditionCleans
+1447/1526 Test #1447: ParamContractSummaryTest.CrossTUReferenceOutPostconditionCleans .................................   Passed    0.03 sec
+          Start 1448: ParamContractSummaryTest.CrossTUChainedOutPostconditionCleans
+1448/1526 Test #1448: ParamContractSummaryTest.CrossTUChainedOutPostconditionCleans ...................................   Passed    0.02 sec
+          Start 1449: ParamContractSummaryTest.CrossTUOperatorOutPostconditionCleans
+1449/1526 Test #1449: ParamContractSummaryTest.CrossTUOperatorOutPostconditionCleans ..................................   Passed    0.02 sec
+          Start 1450: ParamContractSummaryTest.OperatorCallForwardsOutPostcondition
+1450/1526 Test #1450: ParamContractSummaryTest.OperatorCallForwardsOutPostcondition ...................................   Passed    0.02 sec
+          Start 1451: ParamContractSummaryTest.CrossTURejectedPreconditionWarns
+1451/1526 Test #1451: ParamContractSummaryTest.CrossTURejectedPreconditionWarns .......................................   Passed    0.02 sec
+          Start 1452: ParamContractSummaryTest.CrossTUDefiniteNullOutPostconditionReports
+1452/1526 Test #1452: ParamContractSummaryTest.CrossTUDefiniteNullOutPostconditionReports .............................   Passed    0.02 sec
+          Start 1453: ParamContractSummaryTest.CrossTUReferenceNullPostconditionReports
+1453/1526 Test #1453: ParamContractSummaryTest.CrossTUReferenceNullPostconditionReports ...............................   Passed    0.02 sec
+          Start 1454: ParamContractSummaryTest.PartialOutWriteStaysUnknown
+1454/1526 Test #1454: ParamContractSummaryTest.PartialOutWriteStaysUnknown ............................................   Passed    0.02 sec
+          Start 1455: ParamContractSummaryTest.LocalPointerToPointerRebindDoesNotEscape
+1455/1526 Test #1455: ParamContractSummaryTest.LocalPointerToPointerRebindDoesNotEscape ...............................   Passed    0.02 sec
+          Start 1456: OwnershipSummaryTest.HarvestsAccessOwnershipAndOwnedReturns
+1456/1526 Test #1456: OwnershipSummaryTest.HarvestsAccessOwnershipAndOwnedReturns .....................................   Passed    0.02 sec
+          Start 1457: OwnershipSummaryTest.CrossTUOwnedReturnWrapperLeakVisible
+1457/1526 Test #1457: OwnershipSummaryTest.CrossTUOwnedReturnWrapperLeakVisible .......................................   Passed    0.02 sec
+          Start 1458: OwnershipSummaryTest.CrossTUDiscardedOwnedResultIsLeak
+1458/1526 Test #1458: OwnershipSummaryTest.CrossTUDiscardedOwnedResultIsLeak ..........................................   Passed    0.02 sec
+          Start 1459: OwnershipSummaryTest.CrossTUDiscardedBorrowedResultIsClean
+1459/1526 Test #1459: OwnershipSummaryTest.CrossTUDiscardedBorrowedResultIsClean ......................................   Passed    0.02 sec
+          Start 1460: OwnershipSummaryTest.CrossTUBorrowedReturnDoesNotHideLeak
+1460/1526 Test #1460: OwnershipSummaryTest.CrossTUBorrowedReturnDoesNotHideLeak .......................................   Passed    0.02 sec
+          Start 1461: OwnershipSummaryTest.AliasWrapperPreservesOwnedArgument
+1461/1526 Test #1461: OwnershipSummaryTest.AliasWrapperPreservesOwnedArgument .........................................   Passed    0.02 sec
+          Start 1462: OwnershipSummaryTest.BorrowedCallKeepsOwnedReturn
+1462/1526 Test #1462: OwnershipSummaryTest.BorrowedCallKeepsOwnedReturn ...............................................   Passed    0.02 sec
+          Start 1463: ReturnOwnershipSummaryTest.CrossTUPlacementReturnIsNotOwned
+1463/1526 Test #1463: ReturnOwnershipSummaryTest.CrossTUPlacementReturnIsNotOwned .....................................   Passed    0.02 sec
+          Start 1464: ReturnOwnershipSummaryTest.CrossTUOwnedReturnMakesCallerResponsible
+1464/1526 Test #1464: ReturnOwnershipSummaryTest.CrossTUOwnedReturnMakesCallerResponsible .............................   Passed    0.02 sec
+          Start 1465: FieldSensitivitySummaryTest.CrossTUDifferentFieldPreservesCorrelation
+1465/1526 Test #1465: FieldSensitivitySummaryTest.CrossTUDifferentFieldPreservesCorrelation ...........................   Passed    0.02 sec
+          Start 1466: FieldSensitivitySummaryTest.CrossTUGuardFieldStillInvalidates
+1466/1526 Test #1466: FieldSensitivitySummaryTest.CrossTUGuardFieldStillInvalidates ...................................   Passed    0.02 sec
+          Start 1467: FieldSensitivitySummaryTest.CrossTURecordReferencePreservesSibling
+1467/1526 Test #1467: FieldSensitivitySummaryTest.CrossTURecordReferencePreservesSibling ..............................   Passed    0.02 sec
+          Start 1468: FieldSensitivitySummaryTest.CrossTURecordReferenceGuardInvalidates
+1468/1526 Test #1468: FieldSensitivitySummaryTest.CrossTURecordReferenceGuardInvalidates ..............................   Passed    0.02 sec
+          Start 1469: FieldSensitivitySummaryTest.HarvestsComposesAndPersistsExactWrites
+1469/1526 Test #1469: FieldSensitivitySummaryTest.HarvestsComposesAndPersistsExactWrites ..............................   Passed    0.02 sec
+          Start 1470: FieldSensitivitySummaryTest.V10StrictParsingAndConservativeMerge
+1470/1526 Test #1470: FieldSensitivitySummaryTest.V10StrictParsingAndConservativeMerge ................................   Passed    0.02 sec
+          Start 1471: CallGraphSccTest.DeepAcyclicChainExceedsLegacySweepCap
+1471/1526 Test #1471: CallGraphSccTest.DeepAcyclicChainExceedsLegacySweepCap ..........................................   Passed    0.02 sec
+          Start 1472: CallGraphSccTest.DeepNullChainIsIndependentOfSourceOrder
+1472/1526 Test #1472: CallGraphSccTest.DeepNullChainIsIndependentOfSourceOrder ........................................   Passed    0.02 sec
+          Start 1473: CallGraphSccTest.DeepBorrowChainKeepsCallerLeakVisible
+1473/1526 Test #1473: CallGraphSccTest.DeepBorrowChainKeepsCallerLeakVisible ..........................................   Passed    0.02 sec
+          Start 1474: CallGraphSccTest.DeepAccessChainReachesFixedPoint
+1474/1526 Test #1474: CallGraphSccTest.DeepAccessChainReachesFixedPoint ...............................................   Passed    0.02 sec
+          Start 1475: CallGraphSccTest.NullableFactPropagatesInsideRecursiveComponent
+1475/1526 Test #1475: CallGraphSccTest.NullableFactPropagatesInsideRecursiveComponent .................................   Passed    0.02 sec
+          Start 1476: FunctionPointerSummaryTest.ResolvesBoundedLocalTargetsAndRejectsAddressEscape
+1476/1526 Test #1476: FunctionPointerSummaryTest.ResolvesBoundedLocalTargetsAndRejectsAddressEscape ...................   Passed    0.03 sec
+          Start 1477: FunctionPointerSummaryTest.IndirectMaybeNullReturnWarns
+1477/1526 Test #1477: FunctionPointerSummaryTest.IndirectMaybeNullReturnWarns .........................................   Passed    0.02 sec
+          Start 1478: FunctionPointerSummaryTest.IndirectOwnedReturnRemainsALeak
+1478/1526 Test #1478: FunctionPointerSummaryTest.IndirectOwnedReturnRemainsALeak ......................................   Passed    0.02 sec
+          Start 1479: FunctionPointerSummaryTest.IndirectZeroReturnWarns
+1479/1526 Test #1479: FunctionPointerSummaryTest.IndirectZeroReturnWarns ..............................................   Passed    0.02 sec
+          Start 1480: FunctionPointerSummaryTest.IndirectSiblingWritePreservesCorrelation
+1480/1526 Test #1480: FunctionPointerSummaryTest.IndirectSiblingWritePreservesCorrelation .............................   Passed    0.02 sec
+          Start 1481: FunctionPointerSummaryTest.IndirectNullPostconditionReports
+1481/1526 Test #1481: FunctionPointerSummaryTest.IndirectNullPostconditionReports .....................................   Passed    0.02 sec
+          Start 1482: FunctionPointerSummaryTest.IndirectPreconditionViolationReports
+1482/1526 Test #1482: FunctionPointerSummaryTest.IndirectPreconditionViolationReports .................................   Passed    0.02 sec
+          Start 1483: FunctionPointerSummaryTest.IndirectBorrowKeepsCallerOwnership
+1483/1526 Test #1483: FunctionPointerSummaryTest.IndirectBorrowKeepsCallerOwnership ...................................   Passed    0.02 sec
+          Start 1484: FunctionPointerSummaryTest.MixedTargetsPreserveMaybeNull
+1484/1526 Test #1484: FunctionPointerSummaryTest.MixedTargetsPreserveMaybeNull ........................................   Passed    0.02 sec
+          Start 1485: FunctionPointerSummaryTest.MixedTargetsPreserveMaybeZero
+1485/1526 Test #1485: FunctionPointerSummaryTest.MixedTargetsPreserveMaybeZero ........................................   Passed    0.02 sec
+          Start 1486: FunctionPointerSummaryTest.IndirectZeroPassthroughPreservesArgument
+1486/1526 Test #1486: FunctionPointerSummaryTest.IndirectZeroPassthroughPreservesArgument .............................   Passed    0.02 sec
+          Start 1487: FunctionPointerSummaryTest.IndirectNullPassthroughPreservesArgument
+1487/1526 Test #1487: FunctionPointerSummaryTest.IndirectNullPassthroughPreservesArgument .............................   Passed    0.02 sec
+          Start 1488: FunctionPointerSummaryTest.IndirectConstantReturnPrunesDeadBranch
+1488/1526 Test #1488: FunctionPointerSummaryTest.IndirectConstantReturnPrunesDeadBranch ...............................   Passed    0.02 sec
+          Start 1489: FunctionPointerSummaryTest.CrossTUTargetUsesPersistedSummary
+1489/1526 Test #1489: FunctionPointerSummaryTest.CrossTUTargetUsesPersistedSummary ....................................   Passed    0.02 sec
+          Start 1490: FunctionPointerSummaryTest.CTargetSetComposesFieldWrites
+1490/1526 Test #1490: FunctionPointerSummaryTest.CTargetSetComposesFieldWrites ........................................   Passed    0.02 sec
+          Start 1491: LibraryModelFileTest.LoadsStrictV10ForDirectAndControlledIndirectCalls
+1491/1526 Test #1491: LibraryModelFileTest.LoadsStrictV10ForDirectAndControlledIndirectCalls ..........................   Passed    0.03 sec
+          Start 1492: LibraryModelFileTest.MalformedModelFailsClosed
+1492/1526 Test #1492: LibraryModelFileTest.MalformedModelFailsClosed ..................................................   Passed    0.02 sec
+          Start 1493: LibraryModelFileTest.MissingModelFailsClosed
+1493/1526 Test #1493: LibraryModelFileTest.MissingModelFailsClosed ....................................................   Passed    0.02 sec
+          Start 1494: LibraryModelFileTest.MultipleFilesMergeConflictsConservatively
+1494/1526 Test #1494: LibraryModelFileTest.MultipleFilesMergeConflictsConservatively ..................................   Passed    0.02 sec
+          Start 1495: LibraryModelFileTest.ModelAndHarvestedSummaryMergeConservatively
+1495/1526 Test #1495: LibraryModelFileTest.ModelAndHarvestedSummaryMergeConservatively ................................   Passed    0.02 sec
+          Start 1496: AllocatorSizeSummaryTest.PersistsV11AllocatorSizeParameter
+1496/1526 Test #1496: AllocatorSizeSummaryTest.PersistsV11AllocatorSizeParameter ......................................   Passed    0.02 sec
+          Start 1497: AllocatorSizeSummaryTest.V10UpgradesAllocatorSizeToUnknown
+1497/1526 Test #1497: AllocatorSizeSummaryTest.V10UpgradesAllocatorSizeToUnknown ......................................   Passed    0.01 sec
+          Start 1498: AllocatorSizeSummaryTest.SummaryInReportsCallerOnlyWrapperUse
+1498/1526 Test #1498: AllocatorSizeSummaryTest.SummaryInReportsCallerOnlyWrapperUse ...................................   Passed    0.03 sec
+          Start 1499: AllocatorSizeSummaryTest.V11RejectsMalformedAllocatorSizeVector
+1499/1526 Test #1499: AllocatorSizeSummaryTest.V11RejectsMalformedAllocatorSizeVector .................................   Passed    0.01 sec
+          Start 1500: MacSdkPathTest.EnvSdkrootWinsVerbatim
+1500/1526 Test #1500: MacSdkPathTest.EnvSdkrootWinsVerbatim ...........................................................   Passed    0.01 sec
+          Start 1501: MacSdkPathTest.EnvHonoredEvenWhenMissing
+1501/1526 Test #1501: MacSdkPathTest.EnvHonoredEvenWhenMissing ........................................................   Passed    0.01 sec
+          Start 1502: MacSdkPathTest.XcrunUsedWhenItExists
+1502/1526 Test #1502: MacSdkPathTest.XcrunUsedWhenItExists ............................................................   Passed    0.01 sec
+          Start 1503: MacSdkPathTest.MissingXcrunFallsThroughToBaked
+1503/1526 Test #1503: MacSdkPathTest.MissingXcrunFallsThroughToBaked ..................................................   Passed    0.01 sec
+          Start 1504: MacSdkPathTest.BakedOnlyIfItExists
+1504/1526 Test #1504: MacSdkPathTest.BakedOnlyIfItExists ..............................................................   Passed    0.01 sec
+          Start 1505: MacSdkPathTest.AllMissingYieldsEmpty
+1505/1526 Test #1505: MacSdkPathTest.AllMissingYieldsEmpty ............................................................   Passed    0.01 sec
+          Start 1506: ExitPolicyTest.CleanRunIsZero
+1506/1526 Test #1506: ExitPolicyTest.CleanRunIsZero ...................................................................   Passed    0.01 sec
+          Start 1507: ExitPolicyTest.FindingsAreOne
+1507/1526 Test #1507: ExitPolicyTest.FindingsAreOne ...................................................................   Passed    0.01 sec
+          Start 1508: ExitPolicyTest.AllBrokenIsTwo
+1508/1526 Test #1508: ExitPolicyTest.AllBrokenIsTwo ...................................................................   Passed    0.01 sec
+          Start 1509: ExitPolicyTest.PartialBreakageHasNoTrustworthyVerdict
+1509/1526 Test #1509: ExitPolicyTest.PartialBreakageHasNoTrustworthyVerdict ...........................................   Passed    0.01 sec
+          Start 1510: ExitPolicyTest.ForcedAnalysisKeepsOldBehavior
+1510/1526 Test #1510: ExitPolicyTest.ForcedAnalysisKeepsOldBehavior ...................................................   Passed    0.01 sec
+          Start 1511: ExitPolicyTest.NoInputsIsTwo
+1511/1526 Test #1511: ExitPolicyTest.NoInputsIsTwo ....................................................................   Passed    0.01 sec
+          Start 1512: ResourceDirTest.OverrideWinsWhenItExists
+1512/1526 Test #1512: ResourceDirTest.OverrideWinsWhenItExists ........................................................   Passed    0.02 sec
+          Start 1513: ResourceDirTest.MissingOverrideFallsThrough
+1513/1526 Test #1513: ResourceDirTest.MissingOverrideFallsThrough .....................................................   Passed    0.02 sec
+          Start 1514: ResourceDirTest.ExeRelativeLayoutIsFound
+1514/1526 Test #1514: ResourceDirTest.ExeRelativeLayoutIsFound ........................................................   Passed    0.02 sec
+          Start 1515: ResourceDirTest.HighestVersionWins
+1515/1526 Test #1515: ResourceDirTest.HighestVersionWins ..............................................................   Passed    0.02 sec
+          Start 1516: ResourceDirTest.VersionDirWithoutHeadersIsSkipped
+1516/1526 Test #1516: ResourceDirTest.VersionDirWithoutHeadersIsSkipped ...............................................   Passed    0.02 sec
+          Start 1517: ResourceDirTest.ExeRelativeBeatsBaked
+1517/1526 Test #1517: ResourceDirTest.ExeRelativeBeatsBaked ...........................................................   Passed    0.02 sec
+          Start 1518: ResourceDirTest.BakedIsLastResortOnlyIfItExists
+1518/1526 Test #1518: ResourceDirTest.BakedIsLastResortOnlyIfItExists .................................................   Passed    0.02 sec
+          Start 1519: ResourceDirTest.AllMissingYieldsEmpty
+1519/1526 Test #1519: ResourceDirTest.AllMissingYieldsEmpty ...........................................................   Passed    0.01 sec
+          Start 1520: ResourceDirTest.ConfiguredResourceDirCarriesIntrinsicHeaders
+1520/1526 Test #1520: ResourceDirTest.ConfiguredResourceDirCarriesIntrinsicHeaders ....................................   Passed    0.01 sec
+          Start 1521: CompilationDatabaseCliContract
+1521/1526 Test #1521: CompilationDatabaseCliContract ..................................................................   Passed   14.27 sec
+          Start 1522: StatusAutomationContract
+1522/1526 Test #1522: StatusAutomationContract ........................................................................   Passed    2.94 sec
+          Start 1523: RealworldCampaignContract
+1523/1526 Test #1523: RealworldCampaignContract .......................................................................   Passed    0.35 sec
+          Start 1524: StressMatrixContract
+1524/1526 Test #1524: StressMatrixContract ............................................................................   Passed    0.45 sec
+          Start 1525: StressMatrixCorpus
+1525/1526 Test #1525: StressMatrixCorpus ..............................................................................   Passed    0.50 sec
+          Start 1526: ReviewInputContract
+1526/1526 Test #1526: ReviewInputContract .............................................................................   Passed    1.73 sec
+
+100% tests passed out of 1526
+
+Label Time Summary:
+stress    =   0.50 sec*proc (1 test)
+
+Total Test time (real) =  76.97 sec
+
+The following tests did not run:
+	117 - SourceManagerTargetTest.FailedDirectoryScanNeverPublishesTraversedPrefix (Skipped)

@@ -1,0 +1,22 @@
+exit=1
+[CodeSkeptic] compilation doctor
+status: ready
+source: D:\a\CodeSkeptic\CodeSkeptic\probe_dir
+mode: compilation-database
+selection: explicit
+database: D:\a\CodeSkeptic\CodeSkeptic\probe_dir\compile_commands.json
+entries: 1
+matching-entries: 1
+source-files: 1
+next: run analysis with the same source and build-path options; doctor does not compile or prove correctness
+[CodeSkeptic] Analysis starting... (1 files, 12 rules)
+[CodeSkeptic] report: { "tool": "CodeSkeptic", "tool_version": "0.4.9-dev+gba8b374f447a", "schema": "codeskeptic-report/v1", "status": "findings", "complete": true, "exit_code": 1, "evidence": { "no_inputs": false, "no_rules": false, "tool_failed": false, "summary_load_failed": false, "summary_stale": false, "summary_save_failed": false, "baseline_load_failed": false, "baseline_write_failed": false, "baseline_recorded": false, "report_write_failed": false }, "finding_counts": { "total": 1, "blocking": 1, "report_only": 0 }, "total": 1, "suppressions": [], "baseline": null }
+CodeSkeptic: 1 finding(s)
+----------------------------------------
+D:\\a\\CodeSkeptic\\CodeSkeptic\\probe_dir\\probe.c:5:12 [error] null-deref: Null pointer dereference: 'p' is definitely null
+    CWE: CWE-476
+    -> D:\\a\\CodeSkeptic\\CodeSkeptic\\probe_dir\\probe.c:4:5 'p' assigned null here
+[CodeSkeptic] finding: { "severity": "error", "rule_id": "null-deref", "rule_metadata": {"kind": "unspecified", "kinds": ["unspecified"], "description": "Dereference of a null pointer", "help_uri": "https://github.com/tanzercakir-commits/CodeSkeptic/blob/main/docs/capabilities.md#finding-rules", "cwe_mapping": "mapped", "cwes": [{"id": 476, "name": "CWE-476", "description": "Null pointer dereferenced", "help_uri": "https://cwe.mitre.org/data/definitions/476.html"}]}, "capability_tier": "supported", "blocks_verdict": true, "fingerprint": "csf1-e829fdab2dda442c", "file": "D:\\a\\CodeSkeptic\\CodeSkeptic\\probe_dir\\probe.c", "line": 5, "column": 12, "function": "f", "baseline_function": "csb-fn1:int (void)", "message": "Null pointer dereference: 'p' is definitely null", "notes": [{ "file": "D:\\a\\CodeSkeptic\\CodeSkeptic\\probe_dir\\probe.c", "line": 4, "column": 5, "message": "'p' assigned null here" }] }
+----------------------------------------
+[CodeSkeptic] source coverage: { "attempted_tus": 1, "analyzed_tus": 1, "broken_tus": 0, "skipped_tus": 0, "failed_tus": 0, "recovery_tus": 0, "schema": "codeskeptic-source-coverage/v1", "attempted_commands": 1, "analyzed_commands": 1, "skipped_commands": 0, "failed_commands": 0, "incomplete_functions": 0, "complete": true, "accept_partial_coverage": false, "analyze_broken_tus": false, "sources": [{ "file": "D:\\a\\CodeSkeptic\\CodeSkeptic\\probe_dir\\probe.c", "status": "analyzed", "reason": "analyzed", "commands": 1, "analyzed_commands": 1, "skipped_commands": 0, "failed_commands": 0, "recovery_commands": 0, "prepass": { "status": "not_requested", "reason": "", "recovery_commands": 0 } }] }
+

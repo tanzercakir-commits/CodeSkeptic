@@ -1,0 +1,10 @@
+masking PATH entry with 7z: /c/ProgramData/Chocolatey/bin
+PACKAGE_RESULT name=codeskeptic-v0.4.9-dev+gba8b374f447a-windows-x86_64.zip size=15M version=0.4.9-dev+gba8b374f447a resource_major=20
+fallback zip: dist-no7z/codeskeptic-v0.4.9-dev+gba8b374f447a-windows-x86_64.zip
+Cannot find an overload for "ExtractToDirectory" and the argument count: "3".
+At C:\program files\powershell\7\Modules\Microsoft.PowerShell.Archive\Microsoft.PowerShell.Archive.psm1:1162 char:13
++             [System.IO.Compression.ZipFileExtensions]::ExtractToDirec ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodException
+    + FullyQualifiedErrorId : MethodCountCouldNotFindBest
+ 
